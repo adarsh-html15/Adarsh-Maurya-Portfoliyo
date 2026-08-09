@@ -2,12 +2,11 @@ const navButton = document.querySelector('.menu-button');
 const nav = document.querySelector('.nav nav');
 const loader = document.querySelector('.page-loader');
 
-window.addEventListener('load', () => {
-  window.setTimeout(() => {
-    loader?.classList.add('is-hidden');
-    document.body.classList.add('is-ready');
-  }, 2300);
-});
+// Trigger transition almost instantly
+window.setTimeout(() => {
+  loader?.classList.add('is-hidden');
+  document.body.classList.add('is-ready');
+}, 100);
 
 navButton?.addEventListener('click', () => {
   const isOpen = nav.classList.toggle('open');

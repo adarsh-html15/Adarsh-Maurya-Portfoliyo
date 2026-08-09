@@ -60,9 +60,9 @@
 
 /* Hero portrait */
 .profile-visual {
-    height: 470px;
+    height: 520px;
     margin-left: auto;
-    max-width: 430px;
+    max-width: 480px;
     position: relative;
     width: 100%;
 }
@@ -71,34 +71,39 @@
     background: linear-gradient(135deg, #ff7058, #704cff);
     border-radius: 50%;
     content: '';
-    height: 350px;
-    left: 37px;
+    height: 400px;
+    left: 40px;
     position: absolute;
-    top: 47px;
-    width: 350px;
+    top: 50px;
+    width: 400px;
 }
 
 .profile-visual img {
     border: 1px solid rgba(243, 240, 234, .32);
-    border-radius: 190px 190px 10px 10px;
+    border-radius: 50% 50% 10px 10px / 40% 40% 10px 10px;
     bottom: 0;
     filter: saturate(.9) contrast(1.06);
-    height: 430px;
-    left: 57px;
+    height: 490px;
+    left: 65px;
     object-fit: cover;
     object-position: center 27%;
     position: absolute;
-    width: 310px;
+    width: 350px;
+    transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.profile-visual:hover img {
+    transform: translateY(-8px) scale(1.03);
 }
 
 .profile-ring {
     border: 2px solid var(--lime);
     border-radius: 50%;
-    height: 337px;
-    left: 24px;
+    height: 387px;
+    left: 27px;
     position: absolute;
     top: 25px;
-    width: 337px;
+    width: 387px;
 }
 
 .profile-badge {
@@ -153,16 +158,16 @@
     }
 
     .profile-visual img {
-        height: 370px;
-        left: 47px;
-        width: 265px;
+        height: 420px;
+        left: 52px;
+        width: 300px;
     }
 
     .profile-ring {
-        height: 277px;
-        left: 17px;
+        height: 317px;
+        left: 22px;
         top: 17px;
-        width: 277px;
+        width: 317px;
     }
 
     .profile-badge {
@@ -392,7 +397,7 @@
     position: fixed;
     text-align: center;
     z-index: 100;
-    transition: opacity .55s ease, visibility .55s ease;
+    transition: opacity 1.5s ease 3.5s, visibility 1.5s ease 3.5s;
 }
 
 .page-loader::before,
@@ -433,20 +438,51 @@
 
 .page-loader h1 {
     font-size: clamp(52px, 11vw, 150px);
-    letter-spacing: -.1em;
-    line-height: .82;
+    letter-spacing: -.08em;
+    line-height: 1.1;
     margin: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    width: 100vw;
+    overflow: hidden;
 }
 
-.page-loader h1 span,
-.page-loader h1 em {
+.loader-name-first,
+.loader-name-last {
     display: block;
+    transition: transform 1.5s cubic-bezier(0.1, 0.8, 0.2, 1) 2s, opacity 1.5s ease 2s;
+    white-space: nowrap;
 }
 
-.page-loader h1 em {
+.loader-name-last {
     color: var(--lime);
-    font-family: Georgia, serif;
-    font-weight: 400;
+}
+
+.loader-divider {
+    width: min(80vw, 400px);
+    height: 2px;
+    background-color: var(--lime);
+    margin: 15px 0;
+    transition: transform 1s ease 2s, opacity 1s ease 2s;
+}
+
+/* When hiding page loader, transition first name right offscreen and last name left offscreen */
+.page-loader.is-hidden .loader-name-first {
+    transform: translateX(100vw);
+    opacity: 0;
+}
+
+.page-loader.is-hidden .loader-name-last {
+    transform: translateX(-100vw);
+    opacity: 0;
+}
+
+.page-loader.is-hidden .loader-divider {
+    transform: scaleX(0);
+    opacity: 0;
 }
 
 .loader-progress {
@@ -459,7 +495,7 @@
 }
 
 .loader-progress span {
-    animation: load-progress 2.15s cubic-bezier(.4, 0, .2, 1) forwards;
+    animation: none;
     background: linear-gradient(90deg, var(--lime), #5ee9ff, var(--pink));
     display: block;
     height: 100%;
