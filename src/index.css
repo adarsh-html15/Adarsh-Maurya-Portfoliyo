@@ -1,0 +1,27 @@
+@import "tailwindcss";
+
+@theme {
+  --color-ink: #101010;
+  --color-paper: #f3f0ea;
+  --color-lime: #d7ff37;
+  --color-violet: #a87cff;
+  --color-coral: #ff7058;
+  --color-muted: #aaa6a0;
+  --font-display: "Poppins", Arial, sans-serif;
+  --font-mono: "DM Mono", monospace;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    margin: 0;
+  }
+
+  ::selection {
+    background: var(--color-lime);
+    color: var(--color-ink);
+  }
+}
