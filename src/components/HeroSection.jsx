@@ -1,4 +1,5 @@
 import { techHighlights } from '../data/portfolio.js';
+import profileImage from '../../Profile.png';
 
 export default function HeroSection() {
   return (
@@ -19,7 +20,7 @@ export default function HeroSection() {
         <div className="relative mx-auto h-[420px] w-full max-w-[450px] sm:h-[520px]" aria-label="Portrait of Adarsh Maurya">
           <div className="absolute left-[8%] top-[8%] aspect-square w-[82%] rounded-full bg-gradient-to-br from-coral to-violet" />
           <div className="absolute left-[5%] top-[3%] aspect-square w-[82%] rounded-full border-2 border-lime" />
-          <img className="absolute bottom-0 left-[13%] h-[95%] w-[74%] rounded-t-[50%] border border-white/30 object-cover object-[center_27%] saturate-90 contrast-105 transition-transform duration-500 hover:-translate-y-2" src="/Profile.png" alt="Adarsh Maurya" />
+          <img className="absolute bottom-0 left-[13%] h-[95%] w-[74%] rounded-t-[50%] border border-white/30 object-cover object-[center_27%] saturate-90 contrast-105 transition-transform duration-500 hover:-translate-y-2" src={profileImage} alt="Adarsh Maurya" />
           <div className="absolute bottom-4 right-1 flex h-20 w-20 rotate-6 flex-col items-center justify-center bg-lime text-ink">
             <span className="font-mono text-[9px]">FULL-STACK</span><strong className="text-2xl leading-none">DEV</strong>
           </div>
